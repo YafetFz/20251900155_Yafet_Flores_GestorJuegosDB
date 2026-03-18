@@ -1,0 +1,6 @@
+@_20251900155_Yafet_Flores_Gestor_Juegos_DB_HostAddress = http://localhost:5019
+
+GET {{_20251900155_Yafet_Flores_Gestor_Juegos_DB_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
