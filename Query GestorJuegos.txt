@@ -1,0 +1,53 @@
+
+/*
+-- 1. Crear la Base de Datos
+CREATE DATABASE GestorJuegos;
+GO
+
+USE GestorJuegos;
+GO
+
+-- 2. Crear la tabla de Categorías primero (porque VideoJuegos depende de ella)
+CREATE TABLE Categorias (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NombreCategoria NVARCHAR(100) NOT NULL,
+    Activo BIT NOT NULL DEFAULT 1
+);
+GO
+
+-- 3. Crear la tabla de VideoJuegos con su Llave Foránea (FK)
+CREATE TABLE VideoJuegos (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Titulo NVARCHAR(150) NOT NULL,
+    Desarrolladora NVARCHAR(100) NOT NULL,
+    Precio DECIMAL(10,2) NOT NULL,
+    CategoriaId INT NOT NULL,
+    Activo BIT NOT NULL DEFAULT 1,
+    
+    -- Relación con la tabla Categorias
+    CONSTRAINT FK_VideoJuegos_Categorias FOREIGN KEY (CategoriaId)
+        REFERENCES Categorias(Id)
+);
+GO
+
+-- 4. Insertar Datos de Prueba en Categorías
+INSERT INTO Categorias (NombreCategoria) VALUES
+('Acción'), 
+('Aventura'), 
+('Deportes'), 
+('Estrategia'), 
+('Rol');
+GO
+
+-- 5. Insertar Datos de Prueba en VideoJuegos
+INSERT INTO VideoJuegos (Titulo, Desarrolladora, Precio, CategoriaId, Activo) VALUES
+('The Legend of Zelda: Breath of the Wild', 'Nintendo', 59.99, 2, 1),
+('FIFA 23', 'EA Sports', 49.99, 3, 1),
+('Call of Duty: Modern Warfare', 'Activision', 69.99, 1, 1),
+('Civilization VI', 'Firaxis Games', 39.99, 4, 1),
+('Final Fantasy XV', 'Square Enix', 29.99, 5, 1);
+GO
+
+
+*/
+
